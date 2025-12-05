@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
-  base: '/chat-app/', // IMPORTANT: Replace 'chat-app' with your actual GitHub repository name
+  base: '/lets-chat/',
   plugins: [
     react(),
     VitePWA({
