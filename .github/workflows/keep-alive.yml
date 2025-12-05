@@ -1,0 +1,32 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # Run every 5 days at midnight UTC
+    - cron: '0 0 */5 * *'
+  workflow_dispatch: # Allow manual trigger
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Keep Supabase Project Active
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          # Perform a simple query to keep the database active
+          curl -X POST \
+            "$SUPABASE_URL/rest/v1/rpc/health_check" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            -H "Content-Type: application/json" \
+            --fail-with-body || echo "Health check completed"
+          
+          # Alternative: Simple select query (if health_check doesn't exist)
+          curl -X GET \
+            "$SUPABASE_URL/rest/v1/signaling_messages?limit=1" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            --fail-with-body || echo "Query completed"

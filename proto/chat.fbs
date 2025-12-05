@@ -1,0 +1,21 @@
+namespace ChatApp;
+
+enum MessageType : byte { 
+  Text = 0, 
+  ImageChunk = 1, 
+  VideoChunk = 2,
+  FileChunk = 3
+}
+
+table Message {
+  id:string;
+  timestamp:long;
+  sender_email:string;
+  type:MessageType;
+  content:[ubyte];
+  file_name:string;
+  chunk_index:int;
+  total_chunks:int;
+}
+
+root_type Message;
